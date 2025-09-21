@@ -1,0 +1,5 @@
+{
+  "tableName": "grammieDynamoDBTable",
+  "partitionKeyName": "demiar",
+  "partitionKeyType": "S"
+}

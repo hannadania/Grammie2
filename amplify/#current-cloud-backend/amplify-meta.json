@@ -1,0 +1,131 @@
+{
+  "providers": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-grammie-dev-dd4a6-authRole",
+      "UnauthRoleArn": "arn:aws:iam::777555685714:role/amplify-grammie-dev-dd4a6-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::777555685714:role/amplify-grammie-dev-dd4a6-authRole",
+      "Region": "ap-southeast-1",
+      "DeploymentBucketName": "amplify-grammie-dev-dd4a6-deployment",
+      "UnauthRoleName": "amplify-grammie-dev-dd4a6-unauthRole",
+      "StackName": "amplify-grammie-dev-dd4a6",
+      "StackId": "arn:aws:cloudformation:ap-southeast-1:777555685714:stack/amplify-grammie-dev-dd4a6/65a559e0-960a-11f0-9e0e-022dd01baa73",
+      "AmplifyAppId": "dnu920rcb9l7w"
+    }
+  },
+  "storage": {
+    "grammieDynamoDB": {
+      "service": "DynamoDB",
+      "providerPlugin": "awscloudformation",
+      "providerMetadata": {
+        "s3TemplateURL": "https://s3.amazonaws.com/amplify-grammie-dev-dd4a6-deployment/amplify-cfn-templates/storage/grammieDynamoDB-cloudformation-template.json",
+        "logicalId": "storagegrammieDynamoDB"
+      },
+      "lastPushTimeStamp": "2025-09-21T09:38:49.896Z",
+      "output": {
+        "PartitionKeyName": "demiar",
+        "Region": "ap-southeast-1",
+        "Arn": "arn:aws:dynamodb:ap-southeast-1:777555685714:table/grammieDynamoDBTable-dev",
+        "StreamArn": "arn:aws:dynamodb:ap-southeast-1:777555685714:table/grammieDynamoDBTable-dev/stream/2025-09-20T10:27:14.566",
+        "PartitionKeyType": "S",
+        "Name": "grammieDynamoDBTable-dev"
+      },
+      "lastPushDirHash": "gb6+ap+EizO1tLz/eOmP5Dqa24M="
+    }
+  },
+  "function": {
+    "grammieLambda": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda",
+      "dependsOn": [
+        {
+          "category": "storage",
+          "resourceName": "grammieDynamoDB",
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "attributeEnvMap": {
+            "Name": "TABLE_NAME",
+            "Arn": "TABLE_ARN"
+          }
+        }
+      ],
+      "lastBuildTimeStamp": "2025-09-21T09:37:07.395Z",
+      "lastBuildType": "PROD",
+      "lastPackageTimeStamp": "2025-09-21T09:37:14.909Z",
+      "distZipFilename": "grammieLambda-4f764b6730586c305865-build.zip",
+      "s3Bucket": {
+        "deploymentBucketName": "amplify-grammie-dev-dd4a6-deployment",
+        "s3Key": "amplify-builds/grammieLambda-4f764b6730586c305865-build.zip"
+      },
+      "providerMetadata": {
+        "s3TemplateURL": "https://s3.amazonaws.com/amplify-grammie-dev-dd4a6-deployment/amplify-cfn-templates/function/grammieLambda-cloudformation-template.json",
+        "logicalId": "functiongrammieLambda"
+      },
+      "lastPushTimeStamp": "2025-09-21T09:38:50.049Z",
+      "output": {
+        "LambdaExecutionRoleArn": "arn:aws:iam::777555685714:role/grammieLambdaRolef6611cb2-dev",
+        "Region": "ap-southeast-1",
+        "Arn": "arn:aws:lambda:ap-southeast-1:777555685714:function:grammieLambda-dev",
+        "Name": "grammieLambda-dev",
+        "LambdaExecutionRole": "grammieLambdaRolef6611cb2-dev"
+      },
+      "lastPushDirHash": "w57i5xqAky1TheZ+nPoQsfAfX7A=",
+      "lastDevBuildTimeStamp": "2025-09-20T15:09:40.568Z"
+    },
+    "bedrockFunction": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda",
+      "lastBuildTimeStamp": "2025-09-21T09:37:04.256Z",
+      "lastBuildType": "PROD",
+      "lastPackageTimeStamp": "2025-09-21T09:37:04.316Z",
+      "distZipFilename": "bedrockFunction-4569616a75745855314c-build.zip",
+      "s3Bucket": {
+        "deploymentBucketName": "amplify-grammie-dev-dd4a6-deployment",
+        "s3Key": "amplify-builds/bedrockFunction-4569616a75745855314c-build.zip"
+      },
+      "providerMetadata": {
+        "s3TemplateURL": "https://s3.amazonaws.com/amplify-grammie-dev-dd4a6-deployment/amplify-cfn-templates/function/bedrockFunction-cloudformation-template.json",
+        "logicalId": "functionbedrockFunction"
+      },
+      "lastPushTimeStamp": "2025-09-21T09:38:50.049Z",
+      "output": {
+        "LambdaExecutionRoleArn": "arn:aws:iam::777555685714:role/grammieLambdaRole99e6fdf0-dev",
+        "Region": "ap-southeast-1",
+        "Arn": "arn:aws:lambda:ap-southeast-1:777555685714:function:bedrockFunction-dev",
+        "Name": "bedrockFunction-dev",
+        "LambdaExecutionRole": "grammieLambdaRole99e6fdf0-dev"
+      },
+      "lastPushDirHash": "Ez4EQKUKeDrYr5jIGMzUyInme5o="
+    }
+  },
+  "api": {
+    "grammieApi": {
+      "service": "API Gateway",
+      "providerPlugin": "awscloudformation",
+      "dependsOn": [
+        {
+          "category": "function",
+          "resourceName": "grammieLambda",
+          "attributes": [
+            "Name",
+            "Arn"
+          ]
+        }
+      ],
+      "providerMetadata": {
+        "s3TemplateURL": "https://s3.amazonaws.com/amplify-grammie-dev-dd4a6-deployment/amplify-cfn-templates/api/grammieApi-cloudformation-template.json",
+        "logicalId": "apigrammieApi"
+      },
+      "lastPushTimeStamp": "2025-09-21T09:38:49.899Z",
+      "output": {
+        "ApiName": "grammieApi",
+        "RootUrl": "https://q17d7ggx54.execute-api.ap-southeast-1.amazonaws.com/dev",
+        "ApiId": "q17d7ggx54"
+      },
+      "lastPushDirHash": "MB7Dt8Dm8rOb4oyt6mP7nbDQoAg="
+    }
+  }
+}
